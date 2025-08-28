@@ -1,0 +1,391 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    font-family: 'Arial', monospace;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.pomodoro-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Indicador do modo */
+.mode-indicator {
+    margin-bottom: 40px;
+}
+
+#mode-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ffffff;
+    opacity: 0.8;
+}
+
+/* Timer principal centralizado - estilo flip clock */
+.timer-display {
+    margin-bottom: 50px;
+}
+
+.time-digits {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.digit {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 4rem;
+    font-weight: bold;
+    width: 80px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    border: 2px solid #333333;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+}
+
+.digit::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #333333;
+    transform: translateY(-50%);
+}
+
+.digit.flip {
+    animation: flipAnimation 0.6s ease-in-out;
+}
+
+@keyframes flipAnimation {
+    0% {
+        transform: rotateX(0deg);
+    }
+    50% {
+        transform: rotateX(-90deg);
+    }
+    100% {
+        transform: rotateX(0deg);
+    }
+}
+
+.separator {
+    color: #ffffff;
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 0 10px;
+    animation: blink 1s infinite;
+    font-family: 'Courier New', monospace;
+}
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0.3;
+    }
+}
+
+.timer-label {
+    font-size: 1rem;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+/* Controles */
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.control-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+}
+
+.control-btn.primary {
+    background-color: #4ecdc4;
+    color: #000000;
+}
+
+.control-btn.primary:hover {
+    background-color: #45b7d1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(78, 205, 196, 0.3);
+}
+
+.control-btn.secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #333333;
+}
+
+.control-btn.secondary:hover {
+    background-color: #333333;
+    border-color: #555555;
+    transform: translateY(-2px);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+/* Configurações minimalistas */
+.settings {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+.settings-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    color: #ffffff;
+    opacity: 0.6;
+}
+
+.settings-btn:hover {
+    background-color: #1a1a1a;
+    opacity: 1;
+}
+
+.settings-content {
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+    display: none;
+    animation: slideDown 0.3s ease;
+    border: 1px solid #333333;
+}
+
+.settings-content.show {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.setting-item label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.setting-item input[type="number"] {
+    background-color: #0a0a0a;
+    border: 1px solid #333333;
+    border-radius: 5px;
+    color: #ffffff;
+    padding: 5px 10px;
+    width: 60px;
+    text-align: center;
+}
+
+#save-settings {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Estados do timer - sem vermelho */
+.pomodoro-mode #mode-title {
+    color: #4ecdc4;
+}
+
+.pomodoro-mode .digit {
+    border-color: #4ecdc4;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.2);
+}
+
+.short-break-mode #mode-title {
+    color: #45b7d1;
+}
+
+.short-break-mode .digit {
+    border-color: #45b7d1;
+    box-shadow: 0 4px 15px rgba(69, 183, 209, 0.2);
+}
+
+.long-break-mode #mode-title {
+    color: #96ceb4;
+}
+
+.long-break-mode .digit {
+    border-color: #96ceb4;
+    box-shadow: 0 4px 15px rgba(150, 206, 180, 0.2);
+}
+
+/* Responsividade otimizada para Notion */
+@media (max-width: 768px) {
+    body {
+        min-height: 600px;
+    }
+    
+    .pomodoro-container {
+        padding: 15px;
+    }
+    
+    #mode-title {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .digit {
+        font-size: 3rem;
+        width: 65px;
+        height: 80px;
+        border-radius: 10px;
+    }
+    
+    .separator {
+        font-size: 2.5rem;
+        margin: 0 8px;
+    }
+    
+    .time-digits {
+        gap: 10px;
+    }
+    
+    .controls {
+        gap: 10px;
+    }
+    
+    .control-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        min-width: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        min-height: 500px;
+    }
+    
+    .pomodoro-container {
+        padding: 10px;
+    }
+    
+    #mode-title {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+    }
+    
+    .digit {
+        font-size: 2.5rem;
+        width: 55px;
+        height: 70px;
+        border-radius: 8px;
+    }
+    
+    .separator {
+        font-size: 2rem;
+        margin: 0 6px;
+    }
+    
+    .time-digits {
+        gap: 8px;
+    }
+    
+    .control-btn {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+        min-width: 70px;
+    }
+    
+    .settings-content {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .digit {
+        font-size: 2rem;
+        width: 50px;
+        height: 65px;
+        border-radius: 6px;
+    }
+    
+    .separator {
+        font-size: 1.8rem;
+        margin: 0 4px;
+    }
+    
+    .time-digits {
+        gap: 6px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .control-btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="pomodoro-container">
+        <!-- Indicador do modo atual -->
+        <div class="mode-indicator">
+            <h1 id="mode-title">POMODORO</h1>
+        </div>
+
+        <!-- Timer principal centralizado -->
+        <div class="timer-display">
+            <div class="time-digits">
+                <div class="digit" id="minute1">2</div>
+                <div class="digit" id="minute2">5</div>
+                <div class="separator">:</div>
+                <div class="digit" id="second1">0</div>
+                <div class="digit" id="second2">0</div>
+            </div>
+            <div class="timer-label" id="timer-label">Foco no trabalho</div>
+        </div>
+
+        <!-- Controles do timer -->
+        <div class="controls">
+            <button id="start-pause-btn" class="control-btn primary">
+                <span id="btn-text">INICIAR</span>
+            </button>
+            <button id="reset-btn" class="control-btn secondary">RESETAR</button>
+            <button id="skip-btn" class="control-btn secondary">PULAR</button>
+        </div>
+
+        <!-- Configurações minimalistas -->
+        <div class="settings" id="settings">
+            <button id="settings-toggle" class="settings-btn">⚙️</button>
+            <div class="settings-content" id="settings-content">
+                <div class="setting-item">
+                    <label for="pomodoro-duration">Pomodoro (min):</label>
+                    <input type="number" id="pomodoro-duration" min="1" max="60" value="25">
+                </div>
+                <div class="setting-item">
+                    <label for="short-break-duration">Pausa Curta (min):</label>
+                    <input type="number" id="short-break-duration" min="1" max="30" value="5">
+                </div>
+                <div class="setting-item">
+                    <label for="long-break-duration">Pausa Longa (min):</label>
+                    <input type="number" id="long-break-duration" min="1" max="60" value="15">
+                </div>
+                <button id="save-settings" class="control-btn primary">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio para notificações -->
+    <audio id="notification-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
